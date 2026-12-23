@@ -1,0 +1,24 @@
+{
+    "name": "scheduled-artifact-cleanup",
+    "description": "This worker code runs on a schedule and deletes all artifacts that have not been downloaded for the past 'n time units', which is by default 1 month. The repositories and cleanup options are configured with worker properties.",
+    "filterCriteria": {
+        "schedule": {
+            "cron": "0 2 * * *",
+            "timezone": "UTC"
+        }
+    },
+    "secrets": {},
+    "properties": {
+        "repos": "example-repo-local",
+        "timeUnit": "month",
+        "timeInterval": "1",
+        "dryRun": "true",
+        "disablePropertiesSupport": "false",
+        "limit": "100",
+        "concurrency": "10"
+    },
+    "sourceCodePath": "./worker.ts",
+    "action": "SCHEDULED_EVENT",
+    "enabled": false,
+    "debug": true
+}
